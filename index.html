@@ -6,49 +6,219 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>佐竹商店街の歌2026</title>
   <style>
+    :root {
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --text-main: #f5f5f5;
+      --text-sub: #b0b0b0;
+      --accent: #e6b422; /* 商店街の温かみ・提灯をイメージした山吹色 */
+      --border-color: #333;
+    }
+
     body {
-      background-color: #111;
-      color: #fff;
-      font-family: sans-serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
       margin: 0;
-      padding: 20px;
+      padding: 40px 20px;
+      line-height: 1.8;
       box-sizing: border-box;
     }
 
-    h1 {
-      font-size: 2.0rem;
-      margin-bottom: 16px;
-      font-weight: normal;
-      letter-spacing: 0.05em;
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
     }
 
-    h2 {
-      font-size: 1.20rem;
-      margin-bottom: 16px;
-      font-weight: normal;
+    /* ヘッダー */
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin: 0 0 8px;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      color: var(--accent);
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+    }
+
+    /* 動画エリア（PCでは2列、スマホでは1列） */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      margin-bottom: 56px;
+    }
+
+    .video-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card h2 {
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+      font-weight: bold;
       letter-spacing: 0.05em;
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
     }
 
     video {
-      width: 96%;
-      /* max-width: 800px; */
+      width: 100%;
       border-radius: 8px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      background-color: #000;
+      margin-bottom: 14px;
+    }
+
+    .vocal-credit {
+      margin: auto 0 0;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* 歌詞エリア */
+    .lyrics-section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 36px 24px;
+      max-width: 640px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .lyrics-section h3 {
+      font-size: 1.2rem;
+      margin: 0 0 24px;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .verse {
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .verse:last-child {
+      margin-bottom: 0;
+    }
+
+    /* フッター（作者リンク） */
+    footer {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+
+    .creator-name {
+      display: block;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .insta-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    /* スマホ向け微調整 */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+      .verse {
+        font-size: 0.95rem;
+      }
     }
   </style>
 </head>
 
 <body>
-  <h1>佐竹商店街の歌</h1>
-  <h2>SynshesizerV</h2>
-  <video src="佐竹商店街応援歌202611SV_srt.mp4" controls loop playsinline></video>
-  <h2>NEUTRINO</h2>
-  <video src="佐竹商店街応援歌202611N_srt.mp4" controls loop playsinline></video>
+  <div class="container">
+    <header>
+      <h1>佐竹商店街の歌</h1>
+      <div class="subtitle">SATAKE SHOPPING STREET SONG 2026</div>
+    </header>
+
+    <main>
+      <!-- 2本の動画セクション -->
+      <section class="video-grid">
+        <div class="video-card">
+          <h2>Synthesizer V</h2>
+          <video src="佐竹商店街応援歌202611SV_srt.mp4" controls loop playsinline></video>
+          <p class="vocal-credit">歌：GUMI ／ 桜乃そら ／ 花響 琴</p>
+        </div>
+
+        <div class="video-card">
+          <h2>NEUTRINO</h2>
+          <video src="佐竹商店街応援歌202611N_srt.mp4" controls loop playsinline></video>
+          <p class="vocal-credit">歌：東北きりたん ／ 東北ずん子 ／ 東北イタコ</p>
+        </div>
+      </section>
+
+      <!-- 歌詞セクション -->
+      <section class="lyrics-section">
+        <h3>歌詞</h3>
+        <p class="verse">
+          佐竹この街は 昔の香りがする<br>
+          おじいちゃんの代の 夢がよみがえる<br>
+          ぼくはこの街が 大好きだから
+        </p>
+        <p class="verse">
+          佐竹この街が はぐくんだ 人の暮らし<br>
+          活気あふれた アーケイド 長い歴史が<br>
+          今もこの街で いきづいてる
+        </p>
+        <p class="verse">
+          佐竹この街に あつまる才能たち<br>
+          佐竹藩の昔から 文化の花ひらく<br>
+          ぼくはこの街が 大好きだから
+        </p>
+      </section>
+    </main>
+
+    <!-- 作者リンク -->
+    <footer>
+      <span class="creator-name">Created by Hajina Japonska</span>
+      <a class="insta-btn" href="https://www.instagram.com/hajinajaponska/" target="_blank" rel="noopener noreferrer">
+        Instagram をフォロー
+      </a>
+    </footer>
+  </div>
 </body>
 
 </html>
