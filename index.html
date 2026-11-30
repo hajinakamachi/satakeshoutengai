@@ -20,13 +20,13 @@
       color: var(--text-main);
       font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
       margin: 0;
-      padding: 40px 20px;
+      padding: 16px 16px;
       line-height: 1.8;
       box-sizing: border-box;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
@@ -54,8 +54,8 @@
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 28px;
-      margin-bottom: 56px;
+      gap: 1em;
+      margin-bottom: 3em;
     }
 
     .video-card {
@@ -86,9 +86,34 @@
     }
 
     .vocal-credit {
-      margin: auto 0 0;
+      margin: 0 0 16px;
       font-size: 0.9rem;
       color: var(--text-sub);
+    }
+
+    /* 音源ダウンロードボタン */
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: auto;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background-color: rgba(230, 180, 34, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .download-btn:hover {
+      background-color: var(--accent);
+      color: #121212;
+      transform: translateY(-1px);
     }
 
     /* 歌詞エリア */
@@ -96,7 +121,7 @@
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 36px 24px;
+      padding: 1.5em 1em;
       max-width: 640px;
       margin: 0 auto 56px;
       text-align: center;
@@ -181,12 +206,18 @@
           <h2>Synthesizer V</h2>
           <video src="佐竹商店街応援歌202611SV_srt.mp4" controls loop playsinline></video>
           <p class="vocal-credit">歌：GUMI ／ 桜乃そら ／ 花響 琴</p>
+          <a class="download-btn" href="佐竹商店街応援歌202611SV.m4a" download="佐竹商店街応援歌202611SV.m4a">
+            .m4a 音源をダウンロード
+          </a>
         </div>
 
         <div class="video-card">
           <h2>NEUTRINO</h2>
           <video src="佐竹商店街応援歌202611N_srt.mp4" controls loop playsinline></video>
           <p class="vocal-credit">歌：東北きりたん ／ 東北ずん子 ／ 東北イタコ</p>
+          <a class="download-btn" href="佐竹商店街応援歌202611N.m4a" download="佐竹商店街応援歌202611N.m4a">
+            .m4a 音源をダウンロード
+          </a>
         </div>
       </section>
 
@@ -213,7 +244,7 @@
 
     <!-- 作者リンク -->
     <footer>
-      <span class="creator-name">Created by Hajina Japonska</span>
+      <span class="creator-name">Created by Hajina Japonska （佐竹屋スナフキン）</span>
       <a class="insta-btn" href="https://www.instagram.com/hajinajaponska/" target="_blank" rel="noopener noreferrer">
         Instagram をフォロー
       </a>
